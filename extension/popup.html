@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <header class="ph">
+    <div class="logo"><span class="x">X</span><b>起爆引擎 起爆榜</b></div>
+    <div class="live"><i></i>实时</div>
+  </header>
+
+  <div class="tabs">
+    <button class="tab on" data-tab="list">起爆榜</button>
+    <button class="tab" data-tab="queue">排期队列 <span id="qCount" class="badge">0</span></button>
+  </div>
+
+  <div class="bar" id="bar">
+    <input id="search" class="search" placeholder="搜索推文 / 作者…" />
+    <select id="tone" class="tone" title="评论语气"></select>
+    <button id="refresh" class="mini" title="刷新">↻</button>
+  </div>
+
+  <div class="domains" id="domains"></div>
+
+  <div class="qtools" id="qtools">
+    <button id="qExport" class="mini">⬇ 导出 CSV</button>
+    <button id="qOpenAll" class="mini">▶ 依次打开</button>
+    <span id="qHint" class="qhint"></span>
+  </div>
+
+  <div id="list" class="list"><div class="ph-empty">加载中…</div></div>
+
+  <footer class="pf">
+    <button id="full" class="ghost">查看完整榜单 →</button>
+    <span class="tip">辅助模式 · 动作由你确认</span>
+  </footer>
+
+  <script src="common.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

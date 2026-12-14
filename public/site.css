@@ -1,0 +1,53 @@
+/* site.css — 共享导航 + 页脚 + toast */
+:root{
+  --accent:#2563eb; --accent2:#3b82f6; --line:#e9ebf0; --ink:#1b1f2a; --ink2:#5b6270; --ink3:#8a92a3;
+}
+body{margin:0}
+/* ===== nav ===== */
+.sp-nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+.sp-nav-inner{max-width:1240px;margin:0 auto;display:flex;align-items:center;gap:18px;padding:11px 24px;height:44px}
+.sp-brand{display:flex;align-items:center;gap:9px;text-decoration:none;color:var(--ink)}
+.sp-logo{font-size:22px;line-height:1}
+.sp-logo-txt{font-weight:800;font-size:17px;letter-spacing:-.2px;display:flex;flex-direction:column;line-height:1}
+.sp-logo-txt small{font-size:7px;letter-spacing:3px;color:#2f6bff;font-weight:700;margin-top:2px}
+.sp-menu{display:flex;align-items:center;gap:20px;font-size:14.5px;color:#2b3140;flex:1;flex-wrap:wrap}
+.sp-menu>a,.sp-item>a{color:#2b3140;text-decoration:none;cursor:pointer;padding:6px 0;font-weight:600;white-space:nowrap;position:relative}
+.sp-menu>a:hover,.sp-item>a:hover{color:var(--accent)}
+.sp-item{position:relative}
+.sp-menu .hl{color:var(--accent)}
+.sp-menu em{font-size:9px;background:#ff4d4f;color:#fff;border-radius:4px;padding:0 3px;margin-left:1px;vertical-align:super;font-weight:700;font-style:normal}
+.sp-menu i{font-style:normal;font-size:10px;opacity:.6}
+.sp-drop{position:absolute;top:100%;left:-10px;min-width:190px;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 34px rgba(16,24,40,.12);padding:8px;display:none;flex-direction:column;gap:2px;z-index:60}
+.sp-item.has-menu:hover .sp-drop,.sp-item.open .sp-drop{display:flex}
+.sp-drop a{padding:8px 12px;border-radius:8px;font-size:13.5px;color:#39404e;text-decoration:none;font-weight:500;white-space:nowrap}
+.sp-drop a:hover{background:#eff4ff;color:var(--accent)}
+.sp-actions{display:flex;align-items:center;gap:14px;margin-left:auto}
+.sp-bell{position:relative;cursor:pointer;font-size:16px}
+.sp-bell b{position:absolute;top:-3px;right:-3px;width:8px;height:8px;background:#ff4d4f;border-radius:999px;border:1.5px solid #fff}
+.sp-theme,.sp-lang{cursor:pointer;font-size:15px;color:#4a5160}
+.sp-lang{font-size:13px;font-weight:700}
+.sp-login{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;border:1px solid #dfe3ea;background:#fff;border-radius:9px;padding:7px 18px;font-size:13.5px;cursor:pointer;color:#2b3140;font-weight:600}
+.sp-login:hover{border-color:var(--accent);color:var(--accent)}
+.sp-burger{display:none;border:0;background:none;font-size:20px;cursor:pointer}
+/* ===== footer ===== */
+.sp-foot{background:#f5f6f8;border-top:1px solid var(--line);margin-top:40px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+.sp-foot-inner{max-width:1240px;margin:0 auto;padding:44px 24px 26px;display:grid;grid-template-columns:1.3fr 4fr;gap:30px}
+.sp-foot-brand p{color:#8a92a3;font-size:13px;margin-top:12px;max-width:200px}
+.sp-foot-cols{display:grid;grid-template-columns:repeat(5,1fr);gap:20px}
+.sp-foot-cols h5{font-size:13.5px;color:#1b1f2a;margin:0 0 12px;font-weight:800}
+.sp-foot-cols h5.mt{margin-top:18px}
+.sp-foot-cols a{display:block;color:#6b7280;font-size:12.5px;text-decoration:none;padding:4px 0}
+.sp-foot-cols a:hover{color:var(--accent)}
+.sp-foot-bottom{border-top:1px solid #e6e8ee;text-align:center;color:#9aa1ad;font-size:12px;padding:16px}
+/* toast */
+#sp-toast{position:fixed;left:50%;bottom:40px;transform:translate(-50%,20px);background:rgba(27,31,42,.94);color:#fff;padding:11px 20px;border-radius:10px;font-size:13px;opacity:0;pointer-events:none;transition:.2s;z-index:999;font-family:-apple-system,"PingFang SC",sans-serif}
+#sp-toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:1080px){
+  .sp-menu{display:none;position:absolute;top:100%;left:0;right:0;background:#fff;flex-direction:column;align-items:stretch;padding:10px 18px;border-bottom:1px solid var(--line);gap:6px}
+  .sp-menu.open{display:flex}
+  .sp-drop{position:static;box-shadow:none;border:0;padding:4px 0 4px 12px}
+  .sp-item.has-menu:hover .sp-drop{display:none}
+  .sp-burger{display:block}
+  .sp-foot-inner{grid-template-columns:1fr}
+  .sp-foot-cols{grid-template-columns:repeat(2,1fr)}
+}

@@ -1,0 +1,41 @@
+name: snapshot
+
+# 定时抓取 起爆引擎 起爆榜，生成 docs/snapshot.json 供 GitHub Pages 托管。
+# 插件远程读取该静态快照，其他人下载插件后无需本地跑服务也能看到榜单。
+
+on:
+  schedule:
+    - cron: '*/20 * * * *'   # 每 20 分钟一次（GitHub 调度可能有几分钟延迟）
+  workflow_dispatch: {}        # 也可在 Actions 页面手动点运行
+
+permissions:
+  contents: write
+
+concurrency:
+  group: snapshot
+  cancel-in-progress: false
+
+jobs:
+  gen:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Generate snapshot
+        run: node scripts/snapshot.js
+
+      - name: Commit if changed
+        run: |
+          git config user.name "qibao-bot"
+          git config user.email "qibao-bot@users.noreply.github.com"
+          if [ -n "$(git status --porcelain docs/snapshot.json)" ]; then
+            git add docs/snapshot.json
+            git commit -m "chore: update snapshot $(date -u +%FT%TZ)"
+            git push
+          else
+            echo "snapshot unchanged, nothing to commit"
+          fi

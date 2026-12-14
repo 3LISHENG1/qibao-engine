@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>X 起爆榜 · 起爆引擎</title>
+<link rel="stylesheet" href="./site.css" />
+<link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+<div id="site-nav"></div>
+<main class="wrap">
+  <div class="srcbar"><span id="promoNote">正在加载…</span> <a href="/" data-live style="margin-left:12px">← 返回主页</a></div>
+  <section class="hero">
+    <div class="kicker">起爆引擎 · X 起爆榜</div>
+    <h1>发现<b>起爆信号</b>，掌握增长先机</h1>
+    <p>实时追踪 X 上正在起爆的创作者、推文、热点话题与长文，让每一次创作都踩准流量节奏。</p>
+  </section>
+  <section id="stats" class="stats"></section>
+  <section class="toolbar">
+    <div id="catChips" class="chips"></div>
+    <div class="tool-right">
+      <input id="search" class="search" placeholder="全面快速搜索…" />
+      <button id="refresh" class="btn-refresh">↻ 刷新</button>
+    </div>
+  </section>
+  <section class="grid">
+    <div class="col-left">
+      <div id="creatorsCard" class="card"></div>
+      <div id="topicsCard" class="card"></div>
+    </div>
+    <div class="col-right">
+      <div id="tweetsCard" class="card"></div>
+    </div>
+  </section>
+</main>
+<div id="site-footer"></div>
+<script src="./site.js"></script>
+<script src="./app.js"></script>
+</body>
+</html>

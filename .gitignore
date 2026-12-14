@@ -1,0 +1,16 @@
+node_modules/
+data/
+.shots/
+.rea/
+*.log
+.env
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# 抓取/截图临时产物（非项目文件）
+/shot.json
+/shot.png
+/preview.png
+/extract.js

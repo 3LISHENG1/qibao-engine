@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>X 起爆榜 · Clone</title>
+<link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+<div class="promo">起爆引擎 X 起爆榜 · 演示 · 数据来自原站「第三方接口」实时抓取
+  <span class="promo-note" id="promoNote">正在加载…</span>
+</div>
+
+<header class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="/"><span class="brand-mark">S</span> X 起爆榜<span class="clone-tag">Clone</span></a>
+    <nav class="nav-links">
+      <a class="active">主页</a><a>内容创作</a><a class="hl">X起爆榜<em>NEW</em></a>
+      <a>X 营销</a><a>互动自动化<em>NEW</em></a><a>SEO 营销</a><a>定价</a><a>资源中心</a>
+    </nav>
+    <div class="nav-right">
+      <span class="ico">🌙</span><button class="login">登录</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <div class="kicker">起爆引擎 · X 起爆榜</div>
+    <h1>发现<b>起爆信号</b>，掌握增长先机</h1>
+    <p>实时追踪 X 上正在起爆的创作者、推文、热点话题与长文，让每一次创作都踩准流量节奏。</p>
+  </section>
+
+  <section id="stats" class="stats"></section>
+
+  <section class="toolbar">
+    <div id="catChips" class="chips"></div>
+    <div class="tool-right">
+      <input id="search" class="search" placeholder="全面快速搜索…" />
+      <button id="refresh" class="btn-refresh">↻ 刷新</button>
+    </div>
+  </section>
+
+  <section class="grid">
+    <div class="col-left">
+      <div id="creatorsCard" class="card"></div>
+      <div id="topicsCard" class="card"></div>
+    </div>
+    <div class="col-right">
+      <div id="tweetsCard" class="card"></div>
+    </div>
+  </section>
+
+  <footer class="foot">演示 · 数据实时抓取自 sopilot.net 的起爆榜接口 · 仅供学习</footer>
+</main>
+
+<script src="./app.js"></script>
+</body>
+</html>

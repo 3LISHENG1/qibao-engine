@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>我的账户 · 起爆引擎</title>
+<link rel="stylesheet" href="/site.css" />
+<link rel="stylesheet" href="/auth.css" />
+</head>
+<body>
+<div id="site-nav"></div>
+<main class="auth-main">
+  <div class="auth-wrap">
+    <div class="auth-head">
+      <h1>我的账户</h1>
+      <p>管理你的套餐与用量</p>
+    </div>
+    <div class="acct">
+      <div id="msg" class="msg"></div>
+      <div class="acct-card">
+        <div class="acct-row"><span class="k">账号</span><span class="v" id="email">—</span></div>
+        <div class="acct-row" style="margin-top:14px"><span class="k">当前套餐</span><span id="planBadge" class="plan-badge free">Free</span></div>
+        <div class="acct-row" style="margin-top:14px"><span class="k">到期时间</span><span class="v" id="expire">—</span></div>
+      </div>
+      <div class="acct-card">
+        <div class="acct-row"><span class="k">今日 AI 评论用量</span><span class="v" id="usageTxt">—</span></div>
+        <div class="bar"><i id="bar" style="width:0%"></i></div>
+        <div class="muted" id="usageHint"></div>
+        <div class="actions">
+          <button id="upgrade" class="btn btn-primary" type="button">升级 Pro</button>
+          <button id="cancel" class="btn btn-ghost" type="button">取消订阅</button>
+          <a class="btn btn-ghost" href="/settings">API 设置</a>
+          <button id="logout" class="btn btn-ghost" type="button">退出登录</button>
+        </div>
+      </div>
+      <div class="acct-card">
+        <div class="acct-row"><span class="k">试试 AI 评论（消耗额度）</span></div>
+        <div class="field" style="margin-top:12px"><input id="sample" placeholder="输入一条推文内容，例如：AI 正在改变内容创作" /></div>
+        <div class="actions" style="margin-top:0">
+          <button id="gen" class="btn btn-primary" type="button">生成评论</button>
+        </div>
+        <div id="genOut" class="muted" style="margin-top:12px"></div>
+      </div>
+    </div>
+  </div>
+</main>
+<div id="site-footer"></div>
+<script src="/site.js"></script>
+<script src="/auth.js"></script>
+<script>
+  var msg = QB.$('#msg');
+  async function load() {
+    var r = await QB.api('/api/auth/me');
+    if (r.status === 401) { location.href = '/login?next=/account'; return; }
+    var u = r.data.user;
+    QB.$('#email').textContent = u.email;
+    var badge = QB.$('#planBadge');
+    badge.textContent = u.plan === 'pro' ? 'Pro' : 'Free';
+    badge.className = 'plan-badge ' + (u.plan === 'pro' ? 'pro' : 'free');
+    QB.$('#expire').textContent = u.planExpiresAt ? new Date(u.planExpiresAt).toLocaleDateString('zh-CN') : (u.plan === 'pro' ? '长期' : '—');
+    var used = u.usage.aiComments || 0, max = u.limits.aiCommentsPerDay;
+    if (max === -1) {
+      QB.$('#usageTxt').textContent = used + ' / 不限';
+      QB.$('#bar').style.width = '12%';
+      QB.$('#usageHint').textContent = 'Pro 会员：每日 AI 评论生成不限量。';
+    } else {
+      QB.$('#usageTxt').textContent = used + ' / ' + max;
+      QB.$('#bar').style.width = Math.min(100, Math.round(used / max * 100)) + '%';
+      QB.$('#usageHint').textContent = used >= max ? '今日额度已用完，升级 Pro 可无限使用。' : '每天 0 点重置。';
+    }
+    QB.$('#upgrade').style.display = u.plan === 'pro' ? 'none' : '';
+    QB.$('#cancel').style.display = u.plan === 'pro' ? '' : 'none';
+    if (QB.qs('upgraded') === '1' && u.plan === 'pro') { QB.showMsg(msg, '🎉 升级成功，你已是 Pro 会员', 'ok'); }
+  }
+  QB.$('#upgrade').addEventListener('click', async function () {
+    var r = await QB.api('/api/billing/checkout', { method: 'POST', body: JSON.stringify({ plan: 'pro', cycle: 'month' }) });
+    if (r.data && r.data.ok) { location.href = r.data.checkoutUrl; return; }
+    QB.showMsg(msg, '发起升级失败，请重试');
+  });
+  QB.$('#cancel').addEventListener('click', async function () {
+    if (!confirm('确认取消 Pro 订阅，降级为 Free？')) return;
+    var r = await QB.api('/api/billing/cancel', { method: 'POST' });
+    if (r.data && r.data.ok) { QB.showMsg(msg, '已取消订阅，已降级为 Free', 'ok'); load(); }
+  });
+  QB.$('#logout').addEventListener('click', async function () {
+    await QB.api('/api/auth/logout', { method: 'POST' });
+    location.href = '/';
+  });
+  QB.$('#gen').addEventListener('click', async function () {
+    var r = await QB.api('/api/ai/comment', { method: 'POST', body: JSON.stringify({ text: QB.$('#sample').value, tone: 'agree' }) });
+    if (r.data && r.data.ok) {
+      QB.$('#genOut').textContent = '生成结果：' + r.data.comment + '（今日已用 ' + r.data.used + (r.data.max === -1 ? ' / 不限' : ' / ' + r.data.max) + '）';
+      load();
+    } else if (r.data && r.data.code === 'LIMIT') {
+      QB.showMsg(msg, '今日免费额度已用完，升级 Pro 可无限生成 → 点上方「升级 Pro」');
+      QB.$('#genOut').textContent = '';
+    } else {
+      QB.showMsg(msg, '生成失败，请重试');
+    }
+  });
+  load();
+</script>
+</body>
+</html>

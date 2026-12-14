@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>注册 · 起爆引擎</title>
+<link rel="stylesheet" href="/site.css" />
+<link rel="stylesheet" href="/auth.css" />
+</head>
+<body>
+<div id="site-nav"></div>
+<main class="auth-main">
+  <div class="auth-wrap">
+    <div class="auth-head">
+      <h1>创建你的起爆引擎账号</h1>
+      <p>免费开始，随时升级 Pro</p>
+    </div>
+    <div class="auth-card">
+      <div id="msg" class="msg"></div>
+      <form id="f">
+        <div class="field"><label>邮箱</label><input id="email" type="email" placeholder="you@example.com" autocomplete="email" required /></div>
+        <div class="field"><label>密码</label><input id="password" type="password" placeholder="至少 6 位" autocomplete="new-password" required /></div>
+        <button class="btn btn-primary btn-block" type="submit">注册</button>
+      </form>
+      <div class="auth-alt">已有账号？<a href="/login">登录</a></div>
+    </div>
+  </div>
+</main>
+<div id="site-footer"></div>
+<script src="/site.js"></script>
+<script src="/auth.js"></script>
+<script>
+  var f = QB.$('#f'), msg = QB.$('#msg');
+  f.addEventListener('submit', async function (e) {
+    e.preventDefault();
+    var r = await QB.api('/api/auth/register', { method: 'POST', body: JSON.stringify({ email: QB.$('#email').value, password: QB.$('#password').value }) });
+    if (r.data && r.data.ok) { location.href = '/account'; return; }
+    var map = { EMAIL_EXISTS: '该邮箱已注册，请直接登录', WEAK_PASSWORD: '密码至少 6 位', INVALID_EMAIL: '邮箱格式不正确' };
+    QB.showMsg(msg, map[r.data && r.data.code] || '注册失败，请重试');
+  });
+</script>
+</body>
+</html>

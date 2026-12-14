@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>起爆引擎 副驾 · 插件下载</title>
+<style>
+  :root{--accent:#2563eb;--accent2:#3b82f6;--ink:#1b1f2a;--ink2:#5b6472;--soft:#e6efff}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",Roboto,Arial,sans-serif;
+    background:#f4f5f7;color:var(--ink);line-height:1.65;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:720px;margin:0 auto;padding:56px 22px 60px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:17px;justify-content:center;margin-bottom:34px}
+  .logo{display:grid;place-items:center;width:30px;height:30px;border-radius:9px;color:#fff;font-weight:900;
+    background:linear-gradient(135deg,var(--accent),var(--accent2))}
+  .brand small{font-size:11px;color:#8a92a3;font-weight:700;letter-spacing:.08em}
+  h1{text-align:center;font-size:34px;letter-spacing:-.8px;margin:0 0 12px}
+  .sub{text-align:center;color:var(--ink2);font-size:15px;max-width:520px;margin:0 auto 30px}
+  .dl{display:flex;justify-content:center;margin-bottom:10px}
+  .dl a{display:inline-flex;align-items:center;gap:9px;background:#111319;color:#fff;border-radius:12px;
+    padding:15px 30px;font-size:15px;font-weight:700;text-decoration:none;box-shadow:0 10px 26px rgba(0,0,0,.16)}
+  .dl a:hover{filter:brightness(1.08)}
+  .muted{text-align:center;font-size:12.5px;color:#8a92a3;margin-bottom:30px}
+  .steps{display:flex;flex-direction:column;gap:12px}
+  .step{display:flex;gap:14px;background:#fff;border:1px solid #eceef3;border-radius:14px;padding:16px 18px;box-shadow:0 6px 20px rgba(16,24,40,.05)}
+  .step .n{flex:none;width:30px;height:30px;border-radius:9px;background:var(--soft);color:var(--accent);
+    font-weight:900;display:flex;align-items:center;justify-content:center}
+  .step h3{margin:0 0 4px;font-size:14.5px}
+  .step p{margin:0;color:var(--ink2);font-size:13px}
+  code{background:#f4f5f9;border:1px solid #e6e8ef;border-radius:6px;padding:1px 6px;font-size:12.5px;color:#3b4150}
+  .note{margin-top:26px;background:#fff7ed;border:1px solid #fed7aa;border-radius:12px;padding:14px 16px;color:#9a3412;font-size:12.5px;line-height:1.7}
+  .foot{text-align:center;color:#a3aab7;font-size:12px;margin-top:34px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="brand"><span class="logo">⚡</span> 起爆引擎 <small>QIBAO</small></div>
+  <h1>起爆引擎 副驾 · 插件下载</h1>
+  <p class="sub">一个可真正装进 Edge / Chrome 的扩展：侧边显示实时 X 起爆榜，一键打开原推并<b>预填 AI 评论</b>，最后由你确认发送。</p>
+  <div class="dl"><a href="./qibao-extension.zip" download>⬇ 下载插件（qibao-extension.zip）</a></div>
+  <div class="muted">Manifest V3 · 无需上架商店，本地加载即可</div>
+
+  <div class="steps">
+    <div class="step"><div class="n">1</div><div><h3>下载并解压</h3><p>下载 <code>qibao-extension.zip</code>，解压得到含 <code>manifest.json</code> 的 <code>extension</code> 文件夹。</p></div></div>
+    <div class="step"><div class="n">2</div><div><h3>打开扩展管理页</h3><p>Edge 打开 <code>edge://extensions</code>，Chrome 打开 <code>chrome://extensions</code>，开启「开发人员模式」。</p></div></div>
+    <div class="step"><div class="n">3</div><div><h3>加载已解压的扩展</h3><p>点「加载解压缩的扩展」，选择第 1 步的 <code>extension</code> 文件夹。右上角出现蓝色闪电 ⚡ 即成功。</p></div></div>
+    <div class="step"><div class="n">4</div><div><h3>在 x.com 上使用</h3><p>打开 <code>x.com</code>，点右侧「⚡起爆」浮窗：选一条推文点「AI 评论」→ 自动打开原推并<b>预填评论</b> → 你确认后手动发送。</p></div></div>
+  </div>
+
+  <div class="note"><b>说明：</b>本插件为辅助模式，只做「生成 + 预填 + 复制」，<b>不会自动发送</b>。榜单数据来自本项目 GitHub Actions 定时生成的静态快照，安装后无需本地服务即可查看。</div>
+
+  <div class="foot">起爆引擎 · 演示项目 · MIT License</div>
+</div>
+</body>
+</html>

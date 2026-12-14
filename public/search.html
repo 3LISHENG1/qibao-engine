@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>X 关键词搜索 · 起爆引擎</title>
+<link rel="stylesheet" href="/site.css" />
+<link rel="stylesheet" href="/auth.css" />
+<style>
+  .srch-wrap{max-width:860px;margin:0 auto}
+  .srch-bar{display:flex;gap:10px;flex-wrap:wrap;background:#fff;border:1px solid #eceef3;border-radius:14px;padding:14px;box-shadow:0 8px 30px rgba(16,24,40,.05);margin-bottom:18px}
+  .srch-bar input{flex:1;min-width:200px;border:1px solid #dfe3ea;border-radius:10px;padding:11px 13px;font-size:14px;outline:none}
+  .srch-bar input:focus{border-color:var(--accent);box-shadow:0 0 0 3px #e6efff}
+  .srch-bar select{border:1px solid #dfe3ea;border-radius:10px;padding:11px 10px;font-size:14px;background:#fff}
+  .res{display:flex;flex-direction:column;gap:12px}
+  .tw{background:#fff;border:1px solid #eceef3;border-radius:14px;padding:16px 18px;box-shadow:0 6px 20px rgba(16,24,40,.05)}
+  .tw-head{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+  .tw-ava{width:38px;height:38px;border-radius:999px;object-fit:cover;background:#eee;flex:none}
+  .tw-nm{font-weight:800;font-size:14px}
+  .tw-hd{font-size:12.5px;color:#8a92a3}
+  .tw-tx{font-size:14px;line-height:1.6;color:#1b1f2a;white-space:pre-wrap;word-break:break-word}
+  .tw-meta{display:flex;gap:16px;color:#8a92a3;font-size:12.5px;margin-top:10px;flex-wrap:wrap}
+  .tw-act{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+  .gen-out{font-size:13px;background:#eff4ff;border:1px solid #dbe6ff;color:#1e3a8a;border-radius:9px;padding:9px 12px;margin-top:10px;display:none}
+  .empty{text-align:center;color:#8a92a3;font-size:13.5px;padding:40px}
+</style>
+</head>
+<body>
+<div id="site-nav"></div>
+<main class="auth-main">
+  <div class="srch-wrap">
+    <div class="auth-head">
+      <h1>X 关键词搜索</h1>
+      <p>按关键词在起爆榜热门推文中查找，一键生成 AI 评论</p>
+    </div>
+    <div id="msg" class="msg"></div>
+    <form class="srch-bar" id="sf">
+      <input id="q" placeholder="输入关键词，如：AI 编程 / 独立开发 / #buildinpublic" />
+      <select id="type">
+        <option value="Latest">最新</option>
+        <option value="Top">最热</option>
+      </select>
+      <button class="btn btn-primary" type="submit">搜索</button>
+    </form>
+    <div id="res" class="res"></div>
+  </div>
+</main>
+<div id="site-footer"></div>
+<script src="/site.js"></script>
+<script src="/auth.js"></script>
+<script>
+  var msg = QB.$('#msg'), res = QB.$('#res');
+  function num(n){ n=n||0; return n>=10000?(n/10000).toFixed(1)+'w':(n>=1000?(n/1000).toFixed(1)+'k':String(n)); }
+  function esc(s){ return String(s||'').replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
+  async function doSearch(e){
+    if(e) e.preventDefault();
+    var q = QB.$('#q').value.trim(); if(!q){ return; }
+    res.innerHTML = '<div class="empty">搜索中…</div>';
+    QB.$('#msg').className = 'msg';
+    var r = await QB.api('/api/x/search?q=' + encodeURIComponent(q) + '&type=' + encodeURIComponent(QB.$('#type').value));
+    if(r.status===401){ location.href='/login?next=/search'; return; }
+    if(r.data && r.data.ok){
+      var arr = r.data.tweets || [];
+      var hint = '';
+      if(r.data.source === 'local'){ hint = '<div class="empty" style="padding:4px 0 12px">在起爆榜 '+(r.data.pool||0)+' 条热门推文中匹配到 '+arr.length+' 条（免费 · 本地数据）</div>'; }
+      if(!arr.length){ res.innerHTML = hint + '<div class="empty">没有匹配的推文，换个关键词试试。</div>'; return; }
+      res.innerHTML = hint + arr.map(function(t){
+        return '<div class="tw" data-id="'+esc(t.id)+'">'
+          + '<div class="tw-head"><img class="tw-ava" src="'+esc(t.avatar)+'" onerror="this.style.visibility=\'hidden\'"><div><div class="tw-nm">'+esc(t.authorName)+'</div><div class="tw-hd">'+esc(t.authorHandle)+'</div></div></div>'
+          + '<div class="tw-tx">'+esc(t.text)+'</div>'
+          + '<div class="tw-meta"><span>♥ '+num(t.metrics.likes)+'</span><span>🔁 '+num(t.metrics.retweets)+'</span><span>💬 '+num(t.metrics.replies)+'</span><span>👁 '+num(t.metrics.views)+'</span></div>'
+          + '<div class="tw-act"><a class="btn btn-ghost" href="'+esc(t.url)+'" target="_blank" rel="noopener">打开原推</a><button class="btn btn-primary" data-gen="1">AI 评论</button></div>'
+          + '<div class="gen-out"></div>'
+          + '</div>';
+      }).join('');
+      return;
+    }
+    // 错误处理
+    var code = r.data && r.data.code;
+    if(code==='UPGRADE'){ QB.showMsg(msg,'该功能为 Pro 专享，请先升级 → 点此前往 <a href="/pricing" style="color:#b91c1c;text-decoration:underline">定价页</a>'); }
+    else if(code==='NO_KEY'){ QB.showMsg(msg,'后台未配置 X 搜索数据源密钥（TWITTERAPI_KEY），请联系管理员。'); }
+    else { QB.showMsg(msg,(r.data&&(r.data.error||r.data.code))||'搜索失败'); }
+    res.innerHTML = '';
+  }
+  QB.$('#sf').addEventListener('submit', doSearch);
+  res.addEventListener('click', async function(e){
+    var btn = e.target.closest('[data-gen]'); if(!btn) return;
+    var card = btn.closest('.tw'); var text = card.querySelector('.tw-tx').textContent;
+    var out = card.querySelector('.gen-out');
+    btn.disabled = true; btn.textContent = '生成中…';
+    var r = await QB.api('/api/ai/comment', { method:'POST', body: JSON.stringify({ text: text, tone:'agree' }) });
+    if(r.data && r.data.ok){ out.style.display='block'; out.textContent = 'AI 评论：'+r.data.comment; }
+    else if(r.data && r.data.code==='LIMIT'){ out.style.display='block'; out.style.background='#fef2f2'; out.style.borderColor='#fecaca'; out.style.color='#b91c1c'; out.innerHTML='今日免费额度已用完，<a href="/pricing" style="color:#b91c1c;text-decoration:underline">升级 Pro</a> 可无限生成'; }
+    else { out.style.display='block'; out.textContent='生成失败，请重试'; }
+    btn.disabled = false; btn.textContent = 'AI 评论';
+  });
+  // 登录/Membership 预检
+  (async function(){ var r = await QB.api('/api/auth/me'); if(r.status===401){ location.href='/login?next=/search'; } })();
+</script>
+</body>
+</html>
